@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OILA.TV — Faqat eng yaxshisidan. Minimalistik monoxrom kino platformasi, katalog va jonli TV." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>OILA.TV — Faqat eng yaxshisidan</title>
+
+  <!-- Minimalist Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <!-- Top Progress Scroll Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Global Announcement / News Ticker -->
+  <div class="ticker-bar" id="tickerBar" role="region" aria-label="So'nggi yangiliklar">
+    <div class="container ticker-inner">
+      <div class="ticker-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>YANGILIK</span>
+      </div>
+      <div class="ticker-track" id="tickerTrack">
+        <p class="ticker-text" id="tickerText">
+          OILA.TV platformasiga xush kelibsiz — barcha kinolar va yangiliklarni Admin panel (PIN: 1994) orqali boshqarishingiz mumkin.
+        </p>
+      </div>
+      <button class="ticker-close" id="tickerClose" type="button" aria-label="E'lonni yopish">
+        &times;
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand" aria-label="OILA.TV bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2" />
+            <path d="M9.5 8.2L16.2 12L9.5 15.8V8.2Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">OILA<span class="brand-dot">.</span>TV</span>
+          <span class="brand-tagline">Faqat eng yaxshisidan</span>
+        </span>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <a href="index.html" class="nav-link active" data-nav="home">
+          <span>Bosh sahifa</span>
+        </a>
+        <a href="oila.htm" class="nav-link" data-nav="catalog">
+          <span>Kinolar</span>
+        </a>
+        <a href="tv.html" class="nav-link" data-nav="tv">
+          <span>Jonli TV</span>
+        </a>
+        <a href="#newsSection" class="nav-link">
+          <span>Yangiliklar</span>
+        </a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Quick Search Trigger -->
+        <div class="header-search-wrap">
+          <button class="icon-btn" id="openSearchBtn" type="button" aria-label="Qidirish" title="Qidirish (Ctrl + K)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21L16.65 16.65" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Watchlist / Saved Movies Button -->
+        <button class="icon-btn badge-btn" id="openWatchlistBtn" type="button" aria-label="Saqlangan kinolar" title="Saqlanganlar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21L12 16L5 21V5A2 2 0 0 1 7 3H17A2 2 0 0 1 19 5V21Z" />
+          </svg>
+          <span class="btn-badge" id="watchlistCount">0</span>
+        </button>
+
+        <!-- Theme Toggle (Dark / Light Monochrome) -->
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Mavzuni almashtirish" title="Oq / Qora rejim">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+
+        <!-- Admin Panel Trigger -->
+        <button class="btn btn-outline btn-sm" id="openAdminBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7A5 5 0 0 1 17 7V11" />
+          </svg>
+          <span>Admin</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="container mobile-nav-inner">
+        <a href="index.html" class="mobile-nav-link active">Bosh sahifa</a>
+        <a href="oila.htm" class="mobile-nav-link">Kinolar katalogi</a>
+        <a href="tv.html" class="mobile-nav-link">Jonli TV</a>
+        <a href="#newsSection" class="mobile-nav-link">Yangiliklar</a>
+        <button class="btn btn-primary btn-full" id="mobileAdminBtn" type="button">
+          Admin panelga kirish
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Showcase Section -->
+    <section class="hero" id="heroSection">
+      <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span id="heroEyebrowText">MONOXROM KINO PLATFORMA</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">
+            OILA.TV —<br />
+            <span class="text-muted-grad">Faqat eng yaxshisidan.</span>
+          </h1>
+
+          <p class="hero-description" id="heroDescription">
+            Minimalistik oq, kul rang va qora estetika asosida qurilgan shaxsiy kino platformangiz.
+            Hech qanday ortiqcha reklama yoki tayyor videolarsiz — barcha kinolar va yangiliklarni
+            o‘zingiz Admin panel orqali qo‘shasiz va boshqarasiz.
+          </p>
+
+          <div class="hero-meta" id="heroMeta">
+            <span class="meta-pill">4K / HD Qo‘llab-quvvatlash</span>
+            <span class="meta-pill">YouTube Embed Engine</span>
+            <span class="meta-pill">Dark / Light Rejim</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="oila.htm" class="btn btn-primary btn-lg" id="heroPrimaryBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14V19.14L19 12.14L8 5.14Z" />
+              </svg>
+              <span>Katalogga o‘tish</span>
+            </a>
+            <button class="btn btn-secondary btn-lg" id="heroAddMovieBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Admin orqali kino qo‘shish</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Feature Card (Dynamically mirrors latest movie or empty studio prompt) -->
+        <aside class="hero-card" id="heroFeatureCard" aria-label="Tanlangan kino kartasi">
+          <div class="hero-card-media" id="heroCardMedia">
+            <div class="hero-card-placeholder">
+              <div class="placeholder-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M10 9L15 12L10 15V9Z" />
+                </svg>
+              </div>
+              <span class="placeholder-label">SHAXSIY BAZA BO‘SH</span>
+              <p class="placeholder-sub">Birinchi kinoni o‘zingiz Admin paneldan qo‘shing</p>
+            </div>
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-card-top">
+              <span class="chip" id="heroCardGenre">TAYYOR</span>
+              <span class="hero-card-rating" id="heroCardRating">★ —</span>
+            </div>
+            <h2 class="hero-card-title" id="heroCardTitle">Sizning birinchi kinoingiz</h2>
+            <p class="hero-card-desc" id="heroCardDesc">
+              Admin panelga kiring (PIN: 1994), YouTube havolasini kiriting va kino avtomatik ravishda saytda paydo bo‘ladi.
+            </p>
+            <div class="hero-card-footer">
+              <span class="hero-card-year" id="heroCardYear">2026</span>
+              <button class="text-link" id="heroCardActionBtn" type="button">
+                Boshlash &rarr;
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Stats Bar -->
+    <section class="stats-strip" aria-label="Platforma statistikasi">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="statMoviesCount">0</span>
+          <span class="stat-label">Qo‘shilgan kinolar</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statNewsCount">0</span>
+          <span class="stat-label">Sayt yangiliklari</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statWatchlistCount">0</span>
+          <span class="stat-label">Saqlanganlar</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">PIN</span>
+          <span class="stat-label">Himoyalangan Admin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Genre Filter & Search Bar -->
+    <section class="section" id="featuredMoviesSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">KINO VITRINASI</span>
+            <h2 class="section-title">So‘nggi qo‘shilgan kinolar</h2>
+          </div>
+          <div class="section-header-actions">
+            <a href="oila.htm" class="btn btn-outline btn-sm">
+              Barchasini ko‘rish &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Inline Filter Controls -->
+        <div class="filter-bar">
+          <div class="filter-chips" id="homeGenreChips" role="tablist" aria-label="Janr bo‘yicha filtrlash">
+            <button class="filter-chip active" data-genre="all" type="button">Barchasi</button>
+            <button class="filter-chip" data-genre="Drama" type="button">Drama</button>
+            <button class="filter-chip" data-genre="Jangari" type="button">Jangari</button>
+            <button class="filter-chip" data-genre="Fantastika" type="button">Fantastika</button>
+            <button class="filter-chip" data-genre="Komediya" type="button">Komediya</button>
+            <button class="filter-chip" data-genre="Triller" type="button">Triller</button>
+            <button class="filter-chip" data-genre="Oilaviy" type="button">Oilaviy</button>
+          </div>
+
+          <div class="search-inline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21L16.65 16.65" />
+            </svg>
+            <input
+              type="search"
+              id="homeSearchInput"
+              placeholder="Kino nomi yoki janr bo‘yicha qidirish..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Movies Grid Container (Populated dynamically by main.js from localStorage) -->
+        <div class="movies-grid" id="homeMoviesGrid" aria-live="polite"></div>
+
+        <!-- Empty State (Shown when user hasn't added any movies yet) -->
+        <div class="empty-state" id="homeMoviesEmpty">
+          <div class="empty-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19.82 2H4.18A2.18 2.18 0 0 0 2 4.18V19.82A2.18 2.18 0 0 0 4.18 22H19.82A2.18 2.18 0 0 0 22 19.82V4.18A2.18 2.18 0 0 0 19.82 2Z" />
+              <line x1="7" y1="2" x2="7" y2="22" />
+              <line x1="17" y1="2" x2="17" y2="22" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+            </svg>
+          </div>
+          <h3>Hozircha kinolar qo‘shilmagan</h3>
+          <p>
+            Sizning talabingizga ko‘ra saytga hech qanday tayyor video kiritilmagan.
+            Birinchi kinoingizni Admin panel orqali (YouTube havolasi bilan) qo‘shing.
+          </p>
+          <button class="btn btn-primary" type="button" data-open-admin="movies">
+            + Admin paneldan kino qo‘shish
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Updates Section -->
+    <section class="section section-alt" id="newsSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MATBUOT VA E’LONLAR</span>
+            <h2 class="section-title">Sayt yangiliklari</h2>
+          </div>
+          <div class="section-header-actions">
+            <button class="btn btn-outline btn-sm" type="button" data-open-admin="news">
+              + Yangilik qo‘shish
+            </button>
+          </div>
+        </div>
+
+        <!-- News Grid (Populated dynamically by main.js) -->
+        <div class="news-grid" id="homeNewsGrid" aria-live="polite"></div>
+
+        <!-- Empty State for News -->
+        <div class="empty-state compact" id="homeNewsEmpty">
+          <h3>Hozircha yangiliklar yo‘q</h3>
+          <p>Admin panelning “Yangiliklar” bo‘limidan saytga e’lon va yangiliklar joylashtiring.</p>
+          <button class="btn btn-secondary btn-sm" type="button" data-open-admin="news">
+            Yangilik yaratish
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Architecture / Quick Links Section -->
+    <section class="section">
+      <div class="container">
+        <div class="bento-grid">
+          <article class="bento-card bento-large">
+            <span class="section-kicker">BO‘LIM 01</span>
+            <h3>Kino Katalogi</h3>
+            <p>
+              Barcha qo‘shilgan kinolarni janr, yil, reyting va qidiruv orqali saralab ko‘ring.
+              Grid va kompakt ro‘yxat rejimlari mavjud.
+            </p>
+            <a href="oila.htm" class="btn btn-primary btn-sm">Katalogga o‘tish &rarr;</a>
+          </article>
+
+          <article class="bento-card">
+            <span class="section-kicker">BO‘LIM 02</span>
+            <h3>Jonli TV & EPG</h3>
+            <p>
+              Minimalistik TV interfeysi va dasturlar jadvali bilan jonli kanallarni boshqaring.
+            </p>
+            <a href="tv.html" class="btn btn-outline btn-sm">TV bo‘limi &rarr;</a>
+          </article>
+
+          <article class="bento-card">
+            <span class="section-kicker">BO‘LIM 03</span>
+            <h3>Admin Studio</h3>
+            <p>
+              PIN kod (`1994`) bilan himoyalangan boshqaruv markazi: kino qo‘shish, o‘chirish va yangiliklar.
+            </p>
+            <button class="btn btn-outline btn-sm" type="button" data-open-admin="movies">
+              Panelni ochish &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2" />
+              <path d="M9.5 8.2L16.2 12L9.5 15.8V8.2Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">OILA<span class="brand-dot">.</span>TV</span>
+            <span class="brand-tagline">Faqat eng yaxshisidan</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Oq, kul rang va qora ranglardagi minimalistik kino platformasi. Barcha ma’lumotlar brauzerning
+          mahalliy xotirasida (`localStorage`) xavfsiz saqlanadi.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sahifalar</h4>
+        <ul>
+          <li><a href="index.html">Bosh sahifa</a></li>
+          <li><a href="oila.htm">Kinolar katalogi</a></li>
+          <li><a href="tv.html">Jonli TV</a></li>
+          <li><a href="#newsSection">Yangiliklar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Boshqaruv</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-open-admin="movies">Kino qo‘shish</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-admin="news">Yangilik joylash</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerWatchlistBtn">Saqlanganlar</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tizim</h4>
+        <ul>
+          <li><span>Versiya: 2.0 Monoxrom</span></li>
+          <li><span>Pleer: YouTube Embed</span></li>
+          <li><span>Admin himoyasi: PIN</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> OILA.TV — Faqat eng yaxshisidan.</p>
+      <p class="footer-muted">Minimalist Design System</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       WATCHLIST DRAWER (Saqlangan kinolar)
+       ========================================================= -->
+  <div class="drawer-overlay" id="watchlistOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="watchlistDrawer" aria-hidden="true" aria-label="Saqlangan kinolar">
+    <div class="drawer-header">
+      <div>
+        <h3>Saqlangan kinolar</h3>
+        <p class="drawer-sub">Keyinroq ko‘rish uchun belgilanganlar</p>
+      </div>
+      <button class="icon-btn" id="closeWatchlistBtn" type="button" aria-label="Yopish">&times;</button>
+    </div>
+    <div class="drawer-body" id="watchlistBody"></div>
+    <div class="drawer-footer">
+      <button class="btn btn-outline btn-full btn-sm" id="clearWatchlistBtn" type="button">
+        Ro‘yxatni tozalash
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       QUICK SEARCH MODAL (Ctrl + K)
+       ========================================================= -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Tezkor qidiruv">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>Tezkor qidiruv</h3>
+        <button class="icon-btn" id="closeSearchModalBtn" type="button" aria-label="Yopish">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-modal-input-wrap">
+          <input type="search" id="globalSearchInput" placeholder="Kino yoki yangilik nomini yozing..." autocomplete="off" />
+        </div>
+        <div class="search-results" id="globalSearchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MOVIE PLAYER MODAL (YouTube Embed)
+       ========================================================= -->
+  <div class="modal-backdrop" id="playerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Kino pleeri">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 id="playerTitle">Kino nomi</h3>
+          <p class="modal-sub" id="playerMeta">Janr • Yil • Reyting</p>
+        </div>
+        <button class="icon-btn" id="closePlayerBtn" type="button" aria-label="Pleerni yopish">&times;</button>
+      </div>
+      <div class="modal-body player-body">
+        <div class="player-frame-wrap" id="playerFrameWrap"></div>
+        <div class="player-details">
+          <p id="playerDescription"></p>
+          <div class="player-actions">
+            <button class="btn btn-outline btn-sm" id="playerSaveBtn" type="button">Saqlash</button>
+            <a href="#" class="btn btn-secondary btn-sm" id="playerExternalLink" target="_blank" rel="noopener noreferrer">
+              YouTube’da ochish &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN PANEL MODAL (PIN: 1994)
+       ========================================================= -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Admin panel">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>OILA.TV — Admin Studio</h3>
+          <p class="modal-sub">Kinolar va yangiliklarni boshqarish markazi</p>
+        </div>
+        <button class="icon-btn" id="closeAdminBtn" type="button" aria-label="Admin panelni yopish">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step 1: PIN Auth Screen -->
+        <div class="admin-auth" id="adminAuthScreen">
+          <div class="admin-lock-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7A5 5 0 0 1 17 7V11" />
+            </svg>
+          </div>
+          <h4>Kirish kodi talab etiladi</h4>
+          <p>Admin panelga kirish uchun 4 xonali PIN kodni kiriting.</p>
+          <form id="adminPinForm" class="pin-form" autocomplete="off">
+            <input
+              type="password"
+              id="adminPinInput"
+              class="pin-input"
+              maxlength="4"
+              inputmode="numeric"
+              placeholder="••••"
+              aria-label="Admin PIN kodi"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-full">Kirish</button>
+            <p class="form-error" id="adminPinError" role="alert"></p>
+          </form>
+        </div>
+
+        <!-- Step 2: Authenticated Admin Workspace -->
+        <div class="admin-workspace hidden" id="adminWorkspace">
+          <div class="admin-tabs" role="tablist">
+            <button class="admin-tab active" data-admin-tab="movies" type="button">Kinolar boshqaruvi</button>
+            <button class="admin-tab" data-admin-tab="news" type="button">Yangiliklar</button>
+            <button class="admin-tab admin-tab-logout" id="adminLogoutBtn" type="button">Chiqish</button>
+          </div>
+
+          <!-- Tab: Movies CRUD -->
+          <div class="admin-pane active" id="adminPaneMovies">
+            <form id="addMovieForm" class="admin-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="movieTitle">Kino nomi *</label>
+                  <input type="text" id="movieTitle" placeholder="Masalan: Qora tun" required />
+                </div>
+                <div class="form-group">
+                  <label for="movieGenre">Janr *</label>
+                  <select id="movieGenre" required>
+                    <option value="Drama">Drama</option>
+                    <option value="Jangari">Jangari</option>
+                    <option value="Fantastika">Fantastika</option>
+                    <option value="Komediya">Komediya</option>
+                    <option value="Triller">Triller</option>
+                    <option value="Oilaviy">Oilaviy</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="movieYear">Yil</label>
+                  <input type="number" id="movieYear" min="1900" max="2030" value="2026" />
+                </div>
+                <div class="form-group">
+                  <label for="movieRating">Reyting (1-10)</label>
+                  <input type="number" id="movieRating" min="1" max="10" step="0.1" value="8.5" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="movieYoutube">YouTube havolasi (ixtiyoriy yoki o‘zingizning link)</label>
+                <input type="url" id="movieYoutube" placeholder="https://www.youtube.com/watch?v=... yoki https://youtu.be/..." />
+              </div>
+
+              <div class="form-group">
+                <label for="moviePoster">Poster rasmi URL (ixtiyoriy)</label>
+                <input type="url" id="moviePoster" placeholder="https://..." />
+              </div>
+
+              <div class="form-group">
+                <label for="movieDesc">Kino haqida qisqa tavsif</label>
+                <textarea id="movieDesc" rows="3" placeholder="Kino syujeti yoki qisqa ma’lumot..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">+ Kinoni saytga qo‘shish</button>
+            </form>
+
+            <div class="admin-list-wrap">
+              <h4>Mavjud kinolar ro‘yxati (<span id="adminMoviesCount">0</span>)</h4>
+              <div class="admin-list" id="adminMoviesList"></div>
+            </div>
+          </div>
+
+          <!-- Tab: News CRUD -->
+          <div class="admin-pane" id="adminPaneNews">
+            <form id="addNewsForm" class="admin-form">
+              <div class="form-group">
+                <label for="newsTitle">Yangilik sarlavhasi *</label>
+                <input type="text" id="newsTitle" placeholder="Masalan: Yangi premyera haftaligi boshlandi" required />
+              </div>
+              <div class="form-group">
+                <label for="newsCategory">Kategoriya</label>
+                <select id="newsCategory">
+                  <option value="Premyera">Premyera</option>
+                  <option value="E’lon">E’lon</option>
+                  <option value="Yangilanish">Yangilanish</option>
+                  <option value="Tavsiya">Tavsiya</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="newsBody">Yangilik matni *</label>
+                <textarea id="newsBody" rows="3" placeholder="To‘liq yangilik matnini yozing..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">+ Yangilikni joylash</button>
+            </form>
+
+            <div class="admin-list-wrap">
+              <h4>Joylangan yangiliklar (<span id="adminNewsCount">0</span>)</h4>
+              <div class="admin-list" id="adminNewsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AZIK AI ASSISTANT WIDGET
+       ========================================================= -->
+  <button class="ai-fab" id="aiFab" type="button" aria-label="AZIK AI yordamchisi">
+    <span>AZIK</span>
+    <span class="ai-dot" aria-hidden="true"></span>
+  </button>
+
+  <section class="ai-widget" id="aiWidget" aria-hidden="true" aria-label="AZIK AI yordamchisi">
+    <div class="ai-header">
+      <div>
+        <h4>AZIK AI</h4>
+        <span class="ai-status">OILA.TV yordamchisi</span>
+      </div>
+      <button class="icon-btn" id="aiCloseBtn" type="button" aria-label="Yopish">&times;</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg ai-msg-bot">
+        Salom! Men AZIK AI. Kino qidirish, Admin panelga (PIN: 1994) kirish yoki sayt bo‘ylab yordam bera olaman.
+      </div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Savol yozing..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Yuborish</button>
+    </form>
+  </section>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Core Application Logic -->
+  <script src="main.js"></script>
+</body>
+</html>
